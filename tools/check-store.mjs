@@ -10,5 +10,6 @@ for (const out of [merge(phone, tablet), merge(tablet, phone)]) {
   assert.equal(out.q.q1.s, 1); assert.deepEqual([out.ch.c.v, out.ch.c.l, out.ch.c.best], [1, 1, .9]); assert.equal(out.mocks.m.score, 35);
   assert.equal(out.jar.q1, undefined, 'a question fixed on the phone stays out of the jar'); assert.equal(out.jar.q2, 2);
 }
+assert.equal(merge({ ...phone, born: 5, acorns: 0 }, tablet).acorns, 0, 'starting over wins');
 answered('z', 0); assert.equal(S().jar.z, 2); answered('z', 1); assert.equal(S().jar.z, 1); answered('z', 1); assert.equal(S().jar.z, undefined);
 console.log('store ok');
