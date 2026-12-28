@@ -1,5 +1,5 @@
 // Plays a list of questions: practice rounds with help, or a mock paper with marks at the end.
-import { esc, gullu, icon } from './art.js'; import { W, picture, rich } from './widgets.js'; import { play, speak, hush } from './sound.js'; import { S, save, answered } from './store.js';
+import { esc, gullu, icon } from './art.js'; import { W, fit, picture, rich } from './widgets.js'; import { play, speak, hush } from './sound.js'; import { S, save, answered } from './store.js';
 const YES = ['Super!', 'You did it!', 'Brilliant!', 'Wow, well done!', 'Yes! Yes! Yes!', 'So smart!', 'Shabash!'], NO = ['Good try!', 'Almost there!', 'Nice thinking!', 'Mistakes help us grow!'];
 const pick = a => a[Math.floor(Math.random() * a.length)];
 export const mascot = (o = {}, cls = '') => `<svg class="gullu ${cls}" viewBox="0 0 235 240" aria-hidden="true">${gullu(o)}</svg>`;
@@ -19,7 +19,7 @@ export function run(root, list, opts) {
       ${it.passage ? `<details class="passage" ${i && queue[i - 1].passage === it.passage ? '' : 'open'}><summary>${icon('open-book')} Read this first</summary><p>${esc(it.passage).replace(/\n/g, '<br>')}</p></details>` : ''}
       <div class="qtop"><h2 class="q" tabindex="-1">${rich(q[1])}</h2><button class="round say" aria-label="Read it to me">${icon('speaker-high-volume')}</button></div>
       <div class="pbox">${picture(q, false)}</div><div class="work">${w.html}</div>${opts.exam ? '' : `<div class="help"><button class="btn small hint">${icon('light-bulb')} Hint</button><p class="hintmsg" aria-live="polite"></p></div>`}</section><div class="foot" aria-live="polite"></div></main>`;
-    scrollTo(0, 0); const el = root.querySelector('.work'); root.querySelector('[data-quit]').onclick = () => { play('tap'); quit(); };
+    fit(root.querySelector('.pbox .pic:not(.sp) svg')); scrollTo(0, 0); const el = root.querySelector('.work'); root.querySelector('[data-quit]').onclick = () => { play('tap'); quit(); };
     root.querySelector('.say').onclick = () => speak(q[1].replace(/_{2,}/g, 'blank') + (q[0] === 'm' ? '. ' + [...el.querySelectorAll('.opt span')].map(s => s.textContent).join(', or ') : ''));
     let hinted = false; const h = root.querySelector('.hint'); if (h) h.onclick = () => { hinted = true; play('pop'); root.querySelector('.hintmsg').textContent = w.hint(el); if (q[0] !== 'm') h.disabled = true; };
     w.wire(el, (s, self) => { if (!ses.alive) return; hush(); if (opts.exam) return examDone(it, s, w); practiceDone(it, s, self, w, hinted, again); });
@@ -33,7 +33,7 @@ export function run(root, list, opts) {
     const q = it.q, good = s === 1, half = s >= .5 && s < 1; if (!again) answered(it.id, s); else if (good) answered(it.id, 1);
     if (good) { combo++; if (!again) right++; const n = (hinted || again ? 1 : 2) + (combo > 2 && !again ? 1 : 0); gained += n; S().acorns += n; play('right', combo); if (combo && combo % 5 === 0) confetti(40); }
     else { combo = 0; play('wrong'); if (!again) { wrong.push(it); if (!self && redo < 3) { redo++; queue.push(it); } } }
-    save(); const pic = picture(q, true), box = root.querySelector('.pbox'); if (q[4]?.d && pic) box.innerHTML = pic; root.querySelector('.help')?.remove();
+    save(); const pic = picture(q, true), box = root.querySelector('.pbox'); if (q[4]?.d && pic) { box.innerHTML = pic; fit(box.querySelector('svg')); } root.querySelector('.help')?.remove();
     const why = typeof q[3] === 'string' ? q[3] : '', sh = !good && !self && !/^[tm]$/.test(q[0]) ? `<p class="right">${esc(w.answer).replace(/\n/g, '<br>')}</p>` : '';
     foot(`<div class="sheet ${good ? 'yes' : 'oops'}">${mascot(good ? { wave: 24, mouth: .7 } : { mood: half || self ? 'happy' : 'sad' }, good ? 'jump' : 'nod')}<div class="msg"><h3>${good ? pick(YES) : half ? 'So close!' : pick(NO)}${good ? `<span class="plus">+${(hinted || again ? 1 : 2) + (combo > 2 && !again ? 1 : 0)} ${icon('chestnut')}</span>` : ''}</h3>${sh}${why ? `<p>${rich(why)}</p>` : ''}</div><button class="btn go next">${i === queue.length - 1 ? 'Finish' : 'Next'}</button></div>`);
   }

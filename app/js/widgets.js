@@ -9,6 +9,8 @@ export function picture(q, shown) {
   if (!shown && (AFTER.includes(x.d[0]) || (x.d[0] === 'solids' && q[0] === 'm' && !/how many/i.test(q[1])))) return '';
   return `<div class="pic"><svg viewBox="-10 -30 1020 520" role="img" aria-label="Picture for this question">${D[x.d[0]](x.d[1], shown ? () => 99 : l => (l < 1 ? 99 : -1), 1)}</svg></div>`;
 }
+/** Trim the empty space around a drawing so its words are easy to read on a phone. */
+export function fit(svg) { if (!svg) return; try { const b = svg.getBBox(), m = 18; if (b.width > 60) svg.setAttribute('viewBox', `${b.x - m} ${b.y - m} ${b.width + 2 * m} ${b.height + 2 * m}`); } catch { /* not on screen */ } }
 const norm = s => String(s).toLowerCase().replace(/[₹,.!?'"]/g, '').replace(/\brs\b/g, '').replace(/\s+/g, ' ').trim();
 const digits = s => (/^\D{0,3}\d[\d,]*\s*[a-z]*$/i.test(String(s).trim()) ? String(s).replace(/\D/g, '') : null);
 export const same = (typed, ok) => ok.some(o => norm(o) === norm(typed) || (digits(o) && digits(o) === digits(typed)));
@@ -17,8 +19,8 @@ const checkBtn = '<button class="btn go check" disabled>Check</button>';
 
 export const W = {
   m([, , opts]) {
-    const o = shuffle(opts), long = opts.some(x => x.length > 22);
-    return { html: `<div class="opts${long ? ' long' : ''}">${o.map((x, i) => `<button class="opt ${HUE[i]}" data-i="${i}"><b>${'ABCDE'[i]}</b><span>${rich(x)}</span></button>`).join('')}</div>`,
+    const o = shuffle(opts), long = opts.some(x => x.length > 22), wide = opts.some(x => x.split(' ').some(w => w.length > 7));
+    return { html: `<div class="opts${long ? ' long' : wide ? ' mid' : ''}">${o.map((x, i) => `<button class="opt ${HUE[i]}" data-i="${i}"><b>${'ABCDE'[i]}</b><span>${rich(x)}</span></button>`).join('')}</div>`,
       hint(el) { const w = [...el.querySelectorAll('.opt')].filter(b => o[b.dataset.i] !== opts[0] && !b.disabled); shuffle(w).slice(0, Math.max(1, Math.ceil(w.length / 2))).forEach(b => { b.disabled = true; b.classList.add('gone'); }); return w.length > 1 ? 'I took away some wrong ones. Look again!' : 'Only one is left!'; },
       wire(el, done) { el.querySelectorAll('.opt').forEach(b => b.onclick = () => { const right = o[b.dataset.i] === opts[0]; el.querySelectorAll('.opt').forEach(z => { z.disabled = true; if (o[z.dataset.i] === opts[0]) z.classList.add('ok'); }); if (!right) b.classList.add('no'); done(right ? 1 : 0); }); }, answer: opts[0] };
   },

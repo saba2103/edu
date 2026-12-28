@@ -9,9 +9,10 @@ export const SUBJECTS = {
   hi: { name: 'Hindi', land: 'Coming soon', exam: '2027-01-11', soon: 1, icon: 'books' },
 };
 export const SIM_OF = { 'ma-11': 'mirror', 'evs-7': 'tank', 'evs-10': 'shadow', 'ma-8': 'balance', 'ma-9': 'jumps' };
+const BADGE = { 'evs-1': 'deciduous-tree', 'evs-4': 'palash', 'ma-1': 'game-die', 'ma-3': 'cupcake', 'ma-4': 'abacus' }; // chapters whose first picture is not the best badge
 export const Q = {}; export const CH = {};
 for (const [s, sub] of Object.entries(SUBJECTS)) if (!sub.soon) for (let i = 1; i <= sub.n; i++) {
-  const id = `${s}-${i}`; CH[id] = { id, s, i, ...learn[id], qs: [], sheets: SHEETS.filter(w => w.id.startsWith(s + '-') && w.chapters.includes(i)) };
+  const id = `${s}-${i}`; CH[id] = { id, s, i, ...learn[id], icon: BADGE[id] || learn[id].icons[0], qs: [], sheets: SHEETS.filter(w => w.id.startsWith(s + '-') && w.chapters.includes(i)) };
   sub.data[i].forEach((q, k) => { const qid = `${id}-q${k}`; Q[qid] = { id: qid, ch: id, q, m: 1 }; CH[id].qs.push(qid); });
 }
 for (const w of SHEETS) { const s = w.id.split('-')[0]; for (const x of w.qs) { const qid = 'ws-' + x.id; Q[qid] = { id: qid, ch: `${s}-${w.chapters[0]}`, sheet: w.id, ...x, id: qid }; } }
@@ -52,8 +53,8 @@ export function mock(s, no) {
   // take from as many chapters as possible, one at a time
   const take = (kinds, n) => { const pool = kinds.flatMap(k => by[k] || []), used = {}, out = []; while (out.length < n && pool.length) { let b = 0; for (let i = 1; i < pool.length; i++) if ((used[pool[i].ch] || 0) < (used[pool[b].ch] || 0)) b = i; const [x] = pool.splice(b, 1); used[x.ch] = (used[x.ch] || 0) + 1; out.push(x); } return out; };
   const parts = s === 'ma'
-    ? [['Choose and tick', take(['m', 't'], 16), 1], ['Match, sort and order', take(['x', 's', 'o'], 3), 4], ['Work it out', take(['n'], 6), 2]]
-    : [['Choose and tick', take(['m', 't'], 15), 1], ['Match, sort and order', take(['x', 's', 'o'], 3), 3], ['Fill it in', take(['n', 'u'].filter(k => by[k]), 2), 2], ['Write it in your words', take(['w'], 6), 2]];
+    ? [['Choose and tick', [...take(['m'], 11), ...take(['t'], 5)], 1], ['Match, sort and order', take(['x', 's', 'o'], 3), 4], ['Work it out', take(['n'], 6), 2]]
+    : [['Choose and tick', [...take(['m'], 11), ...take(['t'], 4)], 1], ['Match, sort and order', take(['x', 's', 'o'], 3), 3], ['Fill it in', take(['n', 'u'].filter(k => by[k]), 2), 2], ['Write it in your words', take(['w'], 6), 2]];
   let total = parts.reduce((n, p) => n + p[1].length * p[2], 0); if (total < 40) parts[0][1].push(...take(['m'], 60).filter(x => !parts[0][1].includes(x)).slice(0, 40 - total));
   parts.splice(0, parts.length, ...parts.filter(p => p[1].length)); total = parts.reduce((n, p) => n + p[1].length * p[2], 0);
   return { id: `${s}-${no}`, s, no, parts, total };
