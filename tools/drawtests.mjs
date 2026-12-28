@@ -1,0 +1,11 @@
+export default [
+  ['fold', { at: 90 }], ['symlines', { s: ['square', 'rectangle', 'rhombus', 'kite'] }], ['mirrorword', { w: '1881', below: 1 }], ['mirrorword', { w: 'CAT' }],
+  ['solids', { s: [['cube'], ['cuboid'], ['cylinder'], ['cone'], ['sphere'], ['pyramid'], ['prism']] }], ['net', {}], ['angles', { s: [[45, 'acute'], [90, 'right'], [130, 'obtuse']] }], ['circle', {}],
+  ['views', { o: 'table' }], ['grid', { items: [[1, 1, 'soccer-ball', 0], [2, 2, 'red-apple', 0], [3, 3, 'pencil', 0]] }], ['pairs', { n: [7, 8] }], ['place', { n: 2345 }],
+  ['numline', { a: 0, b: 48, step: 6, jumps: [[0, 6, 8, '#ff6b4a', 'rabbit', 0], [0, 8, 6, '#12a5a0', 'kangaroo', 0]] }], ['pie', { s: [[2, 1, 'half'], [4, 1, 'quarter'], [5, 2, 'two fifths']] }], ['strips', { s: [[1, 1], [2, 1], [3, 1], [4, 1], [6, 1]] }], ['ruler', { len: 7, note: '100 cm = 1 m' }],
+  ['perimeter', { wh: [6, 4] }], ['column', { a: 438, b: 476, op: '+' }], ['column', { a: 310, b: 179, op: '-' }], ['balance', { l: ['sheaf-of-rice', '1 kg'], lw: 1000, r: [['500 g', 0, 500], ['250 g', 0, 250], ['250 g', 0, 250]] }],
+  ['jug', { cup: 250, n: 4, total: 1000 }], ['array', { r: 3, c: 6, s: 'cupcake', note: '3 x 6 = 18' }], ['bars', { s: [['Maharashtra', 444, 'tiger'], ['Madhya Pradesh', 785, 'tiger'], ['Uttarakhand', 560, 'tiger']] }], ['compass', { items: { N: ['hospital', 'Hospital', 0], E: ['sun', 'Rising Sun', 0], S: ['bank', 'Bank', 0], W: ['school', 'School', 0] } }],
+  ['web', { s: [['sun', 'Sun'], ['deciduous-tree', 'Tree'], ['deer', 'Deer'], ['tiger', 'Tiger'], ['droplet', 'Water']], links: [[0, 1], [1, 2], [2, 3], [4, 1], [4, 2]] }], ['tank', { s: [['leaf-fluttering-in-wind', 'leaf', 1], ['coin', 'coin', 0], ['lemon', 'lemon', 1], ['rock', 'stone', 0]] }], ['foil', {}], ['spinner', {}],
+  ['shadow', {}], ['torch', {}], ['moon', { s: [[0, 'Amavasya'], [.12, 'crescent'], [.25, 'half'], [.37, 'gibbous'], [.5, 'Poornima'], [.8, 'waning']] }], ['braille', { w: 'cat' }],
+  ['stones', {}], ['hekko', {}], ['cards', { s: [['calm'], ['honest'], ['love'], ['truth']] }], ['swap', { s: [['visit', 'visited'], ['want', 'wanted'], ['jump', 'jumped']] }], ['plate', {}], ['column', { a: 5719, b: 3965, op: '-' }], ['views', { o: 'hut' }], ['mirrorword', { w: '3', below: 1 }],
+];

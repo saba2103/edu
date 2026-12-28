@@ -1,0 +1,7 @@
+node_modules/
+# Question bank made from private class worksheets: stays off GitHub. The app works without it.
+app/data/worksheets.js
+app/videos/
+app/audio/
+*.wav
+.DS_Store
