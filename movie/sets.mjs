@@ -1,14 +1,18 @@
 // Painted places. Each set is a list of layers: [parallax depth, painter(c, W)]. World is 2560 wide, ground is around y = 560 to 720.
 import { createCanvas, loadImage } from '@napi-rs/canvas';
-import { shade } from './people.mjs';
+import fs from 'fs'; import { shade } from './people.mjs';
 import { ICONS } from '../app/js/icons.js'; import { iconKey } from '../app/js/art.js';
 export const WW = 2560, PAD = 420, HH = 1100, TOP = 220; // layer canvases are bigger than the world so the camera can move
 const TAU = 7, S = Math.sin;
 export const rng = seed => () => (seed = (seed * 16807 + 11) % 2147483647) / 2147483647;
 
 // ---------- pictures from the sprite set
+// The full free set (npm i @iconify-json/fluent-emoji-flat) when it is there, else the ones the app uses.
+const ALL = (() => { try { return JSON.parse(fs.readFileSync(process.env.ICON_SET || '/tmp/npm/node_modules/@iconify-json/fluent-emoji-flat/icons.json')).icons; } catch { return {}; } })();
+const bodyOf = n => ICONS[iconKey(n)] || (ALL[n + '-medium'] || ALL[n])?.body;
+export const hasPic = n => !!bodyOf(n);
 const pics = {};
-export async function loadIcons(names) { await Promise.all(names.map(async n => { const b = ICONS[iconKey(n)]; if (!b) throw new Error('no picture ' + n); pics[n] ||= await loadImage(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 32 32">${b}</svg>`)); })); }
+export async function loadIcons(names) { await Promise.all(names.map(async n => { const b = bodyOf(n); if (!b) throw new Error('no picture ' + n); pics[n] ||= await loadImage(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 32 32">${b}</svg>`)); })); }
 export const pic = (c, n, x, y, s, r = 0) => { if (!pics[n]) throw new Error('picture not loaded: ' + n); c.save(); c.translate(x, y); if (r) c.rotate(r); c.drawImage(pics[n], -s / 2, -s / 2, s, s); c.restore(); };
 
 // ---------- brushes
@@ -18,7 +22,7 @@ export const ell = (c, x, y, a, b, f) => { c.beginPath(); c.ellipse(x, y, a, b, 
 export const poly = (c, a, f, line = 0) => { c.beginPath(); c.moveTo(a[0], a[1]); for (let i = 2; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]); c.closePath(); if (f) { c.fillStyle = f; c.fill(); } if (line) { c.strokeStyle = INK; c.lineWidth = line; c.lineJoin = 'round'; c.stroke(); } };
 export const rr = (c, x, y, w, h, r, f, line = 0) => { c.beginPath(); c.roundRect(x, y, w, h, r); if (f) { c.fillStyle = f; c.fill(); } if (line) { c.strokeStyle = INK; c.lineWidth = line; c.stroke(); } };
 export const line = (c, a, col, w) => { c.beginPath(); c.moveTo(a[0], a[1]); for (let i = 2; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]); c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.stroke(); };
-const vgrad = (c, y0, y1, ...st) => { const g = c.createLinearGradient(0, y0, 0, y1); st.forEach((s, i) => g.addColorStop(i / (st.length - 1), s)); return g; };
+export const vgrad = (c, y0, y1, ...st) => { const g = c.createLinearGradient(0, y0, 0, y1); st.forEach((s, i) => g.addColorStop(i / (st.length - 1), s)); return g; };
 export const sky = (...st) => [0.04, c => { c.fillStyle = vgrad(c, -TOP, 620, ...st); c.fillRect(-PAD, -TOP, WW + PAD * 2, HH); }];
 export const sunAt = (x, y, r = 60, col = '#ffd84a') => [0.05, c => { const g = c.createRadialGradient(x, y, r * .6, x, y, r * 6); g.addColorStop(0, 'rgba(255,240,180,.95)'); g.addColorStop(.2, 'rgba(255,232,150,.4)'); g.addColorStop(1, 'rgba(255,232,150,0)'); c.fillStyle = g; c.fillRect(x - r * 6, y - r * 6, r * 12, r * 12); circle(c, x, y, r, col); }];
 export function ridge(c, y, amp, seed, fill, step = 90) { const R = rng(seed); c.beginPath(); c.moveTo(-PAD, HH); let py = y + (R() - .5) * amp; c.lineTo(-PAD, py); for (let x = -PAD; x < WW + PAD; x += step) { const ny = y + (R() - .5) * amp; c.quadraticCurveTo(x + step * .25, py, x + step / 2, (py + ny) / 2); c.quadraticCurveTo(x + step * .75, ny, x + step, ny); py = ny; } c.lineTo(WW + PAD, HH); c.closePath(); c.fillStyle = fill; c.fill(); }
@@ -48,8 +52,8 @@ export function hut(c, x, y, s, wall = '#e8b98a', door = '#7a4a2e', seed = 3) {
 export function house(c, x, y, s, col = '#ffd59a', roof = '#d9603b', w = 260) { c.save(); c.translate(x, y); c.scale(s, s); rr(c, -w / 2, -210, w, 212, 4, col, 3); c.fillStyle = 'rgba(120,60,30,.13)'; c.fillRect(w / 2 - 50, -208, 48, 208); poly(c, [-w / 2 - 22, -206, -w / 2 + 28, -286, w / 2 - 28, -286, w / 2 + 22, -206], roof, 3); for (let r = 0; r < 4; r++) for (let i = 0; i < 12; i++) { const k = (r + .5) / 4, X = (i - 5.5) / 6 * (w / 2 - 28 + 46 * k); c.beginPath(); c.arc(X, -286 + 80 * k, 10, 0, Math.PI); c.strokeStyle = shade(roof, -.2); c.lineWidth = 2.6; c.stroke(); } rr(c, -30, -118, 62, 120, 5, '#3f7a86', 3); circle(c, 20, -56, 4, '#ffd15c'); for (const X of [-w / 2 + 26, w / 2 - 78]) { rr(c, X, -150, 52, 56, 4, '#bfe9f5', 4); line(c, [X + 26, -150, X + 26, -94], '#fff', 4); line(c, [X, -122, X + 52, -122], '#fff', 4); rr(c, X - 5, -94, 62, 9, 3, shade(roof, .1)); } c.restore(); }
 export function cloud(c, x, y, s, a = .95) { c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(s, s); for (const [f, d] of [['#d9ecf7', 7], ['#ffffff', 0]]) { c.fillStyle = f; c.beginPath(); for (const [X, Y, r] of [[-60, 0, 28], [-28, -22, 38], [18, -30, 46], [60, -8, 34], [92, 4, 22]]) { c.moveTo(X + r, Y + d); c.arc(X, Y + d, r, 0, TAU); } c.rect(-60, d - 4, 152, 30); c.fill(); } c.restore(); }
 export function rope(c, x0, y0, x1, y1, sag = 50, n = 16, cols = ['#ff6b4a', '#ffc928', '#12a5a0', '#ff8fb1', '#7a4fc9']) { const at = k => [x0 + (x1 - x0) * k, y0 + (y1 - y0) * k + sag * 4 * k * (1 - k)]; c.beginPath(); c.moveTo(x0, y0); for (let i = 1; i <= 24; i++) c.lineTo(...at(i / 24)); c.strokeStyle = '#8a5a3c'; c.lineWidth = 3; c.stroke(); for (let i = 0; i < n; i++) { const [a, b] = at((i + .2) / n), [d, e] = at((i + .8) / n); poly(c, [a, b, d, e, (a + d) / 2, (b + e) / 2 + 34], cols[i % cols.length], 1.6); } }
-const ground = (y, a, b, seed = 5, dots = 0) => c => { c.fillStyle = vgrad(c, y, 860, a, b); c.fillRect(-PAD, y, WW + PAD * 2, HH); if (dots) { const R = rng(seed); for (let i = 0; i < 260; i++) ell(c, -PAD + R() * (WW + PAD * 2), y + 10 + R() * 300, 5 + R() * 16, 2 + R() * 4, i % 2 ? shade(a, -.09) : shade(a, .1)); } };
-const fence = (c, y, x0, x1, col = '#a87447') => { for (const dy of [-46, -22]) line(c, [x0, y + dy, x1, y + dy + 3], shade(col, .08), 8); for (let x = x0; x <= x1; x += 74) { rr(c, x - 6, y - 64, 13, 68, 5, col, 2); } };
+export const ground = (y, a, b, seed = 5, dots = 0) => c => { c.fillStyle = vgrad(c, y, 860, a, b); c.fillRect(-PAD, y, WW + PAD * 2, HH); if (dots) { const R = rng(seed); for (let i = 0; i < 260; i++) ell(c, -PAD + R() * (WW + PAD * 2), y + 10 + R() * 300, 5 + R() * 16, 2 + R() * 4, i % 2 ? shade(a, -.09) : shade(a, .1)); } };
+export const fence = (c, y, x0, x1, col = '#a87447') => { for (const dy of [-46, -22]) line(c, [x0, y + dy, x1, y + dy + 3], shade(col, .08), 8); for (let x = x0; x <= x1; x += 74) { rr(c, x - 6, y - 64, 13, 68, 5, col, 2); } };
 
 // ---------- the places
 export const SETS = {

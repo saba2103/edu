@@ -2,8 +2,9 @@
 import { createCanvas, GlobalFonts, loadImage } from '@napi-rs/canvas';
 import { person, POSES, mix, ease, back, clamp, shade } from './people.mjs';
 import { layersOf, SETS, PAD, TOP, cloud, pic, ell, circle, poly, rr, line, loadIcons } from './sets.mjs';
+import './places.mjs';
 import { CAST } from './cast.mjs'; import { PROPS, HOLD } from './props.mjs'; import { gullu } from '../app/js/art.js';
-import { animal } from './animals.mjs';
+import './maths.mjs'; import { animal } from './animals.mjs';
 export const FPS = 24, W = 1280, H = 720; const THINK = 5, INK = '#3b1f2b', S = Math.sin;
 for (const w of [500, 700, 800]) for (const e of ['', 'ext']) GlobalFonts.registerFromPath(`${process.env.FONT_DIR || '/tmp'}/baloo${e}${w}.ttf`, `B${w}${e}`);
 const font = (s, w = 800) => `${s}px B${w}, B${w}ext`;
@@ -21,12 +22,12 @@ export function plan(film, dur) {
       for (let i = 0; i < THINK; i++) sfx.push([t + sh.q.th + i, 'tick']); sfx.push([t + sh.q.rev, 'right']); sh.len = sh.q.rev + .25 + d2 + .6;
     } else {
       for (const [n, a] of Object.entries(src.cast || {})) { const [x, y = 660, f = 1, act = 'idle', mood = 'happy', more = {}] = a; sh.who[n] = { x, y, f, act, mood, ...more, cmds: [] }; }
-      const run = (n, list, at) => { for (const c of [].concat(list)) { if (!sh.who[n]) throw new Error(`${film.id}: ${n} is not in the shot`); sh.who[n].cmds.push({ ...c, t: at + (c.at || 0) }); } };
+      const run = (n, list, at, d) => { for (let c of [].concat(list)) { if (c.dur === 'talk') c = { ...c, dur: d }; if (!sh.who[n]) throw new Error(`${film.id}: ${n} is not in the shot`); sh.who[n].cmds.push({ ...c, t: at + (c.at || 0) }); } };
       if (src.cam) sh.cams.push({ t: 0, d: 0, v: src.cam });
       for (const b of src.beats || []) {
         const d = b.say ? dur(b) : 0, len = Math.max(b.d || 0, d), at = u + (b.wait || 0); const o = { ...b, t: at, dur: len, talk: d }; sh.beats.push(o);
         if (b.say) voice.push({ t: t + at, who: b.who, say: b.say });
-        for (const [n, l] of Object.entries(b.do || {})) run(n, l, at);
+        for (const [n, l] of Object.entries(b.do || {})) run(n, l, at, len);
         if (b.cam) sh.cams.push({ t: at, d: b.cam[3] ?? .9, v: b.cam });
         for (const [n, a = 0, g = 1] of b.sfx || []) sfx.push([t + at + a, n, g]);
         u = at + len + (b.gap ?? (b.say ? .22 : 0));
@@ -61,7 +62,7 @@ const poseAt = (a, t0, u, sd, v) => { const f = POSES[a] || POSES.idle; return O
 const ONE = new Set(['throw', 'jump', 'slide', 'place', 'bow', 'fall']);
 
 function camAt(sh, u, pos) {
-  const val = v => { if (typeof v[0] === 'string') { const a = pos(v[0]), hgt = v[4] ?? a.w.eye ?? ({ adult: 285, old: 262, small: 165 }[CAST[a.n]?.size] || (a.w.kind ? 110 : 196)); return [a.x + a.f * 26, a.y - hgt * a.z + 46 / v[1], v[1]]; } return v; };
+  const val = v => { if (typeof v[0] === 'string') { const a = pos(v[0]), hgt = v[4] ?? a.w.eye ?? ({ adult: 285, old: 262, small: 165 }[CAST[a.n]?.size] || (a.w.kind ? 110 : 196)); return [a.x + a.f * 26, a.y - hgt * a.z + (v[5] ? -30 : 46) / v[1], v[1]]; } return v; };
   let c = sh.cams.length ? val(sh.cams[0].v).slice(0, 3) : [1280, 400, 1];
   for (const k of sh.cams.slice(1)) { if (u < k.t) break; const to = val(k.v), e = k.d ? ease((u - k.t) / k.d) : 1; c = c.map((q, i) => q + (to[i] - q) * e); }
   const dr = sh.drift ?? .011; c = [c[0] + 5 * S(u * .5), c[1] + 3 * S(u * .7), c[2] * (1 + dr * Math.min(u, 9))];
@@ -74,7 +75,7 @@ export function at(sh, t) { if (typeof t === 'number') return t; const [n, o = 0
 // ---------- Gullu the guide, kept as ready pictures
 const G = {}; const MOU = 5, WAV = 9, TAI = 5;
 export async function prepare(film) {
-  const names = new Set(film.icons || []); for (const s of film.shots) { for (const p of s.icons || []) names.add(p); for (const b of s.beats || []) if (b.pic) names.add(b.pic); } await loadIcons([...names, 'glowing-star', 'dove', 'butterfly', 'party-popper']);
+  const names = new Set(film.icons || []); for (const s of film.shots) { for (const p of SETS[s.set || 'field']?.icons || []) names.add(p); for (const p of s.icons || []) names.add(p); for (const b of s.beats || []) if (b.pic) names.add(b.pic); } await loadIcons([...names, 'glowing-star', 'dove', 'butterfly', 'party-popper']);
   const jobs = []; for (let m = 0; m < MOU; m++) for (let b = 0; b < 2; b++) for (let w = 0; w < WAV; w++) for (let t = 0; t < TAI; t++) if (b === 0 || t === 2) { const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="528" viewBox="-6 -8 240 264">${gullu({ mouth: m / (MOU - 1), blink: b, wave: w * 7 - 8, tail: (t - 2) * 2.6 })}</svg>`; jobs.push(loadImage(Buffer.from(svg)).then(i => { G[m + '' + b + w + t] = i; })); }
   await Promise.all(jobs);
 }
@@ -119,8 +120,8 @@ function world(c, sh, u, mouths, T) {
     if (talk && a.act === 'idle' && u - speaking.t < .2) P = mix(poseAt('idle', 0, u, sd, 1), P, (u - speaking.t) / .2);
     const mouth = talk ? mouths(T) : 0, lk = a.look || (sp && !talk ? [Math.sign((sp.x - a.x) * a.f) * .9, clamp((sp.y - a.y) / 160, -.5, .5)] : [.25, 0]);
     c.save(); c.translate(a.x, a.y); const k = a.z; if (!a.w.noshadow) ell(c, 6, 3, 58 * k * (1 - P.y / 260), 11 * k * (1 - P.y / 260), `rgba(50,20,30,${sun})`); c.scale(k * a.f, k); if (a.rot) c.rotate(a.rot);
-    if (a.w.kind) animal(c, a.w.kind, act, u + sd % 9 * .3, { mouth, mood: a.mood, blink: (T + sd * .13) % 4.1 < .12, f: a.f }); else if (a.n === 'gullu') { c.scale(a.f, 1); drawGullu(c, 0, 0, (a.w.size || 1), T, mouth, act === 'wave' || act === 'cheer'); }
-    else { const spec = CAST[a.w.as || a.n]; if (!spec) throw new Error('no character ' + a.n); person(c, spec, P, { mood: a.mood, mouth, blink: (T + sd * .17) % 3.9 < .12, look: lk, t: u, tears: a.mood === 'cry', hold: a.hold && HOLD[a.hold], holdf: a.holdf && HOLD[a.holdf] }); }
+    if (a.w.kind) animal(c, a.w.kind, act, u + sd % 9 * .3, { bell: a.w.bell, col: a.w.col, load: a.w.load, mouth, mood: a.mood, blink: (T + sd * .13) % 4.1 < .12, f: a.f }); else if (a.n === 'gullu') { c.scale(a.f, 1); drawGullu(c, 0, 0, (a.w.size || 1), T, mouth, act === 'wave' || act === 'cheer'); }
+    else { const spec = CAST[a.w.as || a.n]; if (!spec) throw new Error('no character ' + a.n); person(c, spec, P, { mood: a.mood, mouth, blink: a.w.shut || (T + sd * .17) % 3.9 < .12, look: lk, t: u, tears: a.mood === 'cry', hold: grip(a.hold), holdf: grip(a.holdf) }); }
     c.restore();
   }
   for (const p of sh.over || []) PROPS[p[0]](c, env, p[1]);
@@ -155,4 +156,5 @@ export function paint(c, tl, T, mouths) {
   const nx = tl.shots[i + 1], tr = sh.trans || (i === 0 ? 'fade' : ''), iris = (k, x = 640, y = 360) => { c.save(); c.beginPath(); c.rect(0, 0, W, H); const R = Math.max(0, k) * 760; c.moveTo(x + R, y); c.arc(x, y, R, 0, Math.PI * 2, true); c.closePath(); c.fillStyle = '#ffc928'; c.fill('evenodd'); c.restore(); }, fade = k => { c.fillStyle = `rgba(20,8,16,${1 - k})`; c.fillRect(0, 0, W, H); };
   if (tr && u < .4) (tr === 'iris' ? iris : fade)(ease(u / .4)); const left = sh.start + sh.len - T, tn = nx ? nx.trans : 'fade'; if (tn && left < .35) (tn === 'iris' ? iris : fade)(ease(left / .35));
 }
+const grip = n => n && (HOLD[n] || (c => pic(c, n, 8, 4, 58)));
 const NAMES = { gullu: 'Gullu', prakashkurta: 'Prakash' };
