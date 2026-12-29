@@ -84,7 +84,7 @@ arjun (laugh pointup): But I can count two glasses of milk!
 + arjun 1080 > write happy
 + zoya 1500 <
 * table 700 {x:1160,y:700,w:260,h:96,n:['memo','pencil']}
-*u chalk {y:158,gap:58,size:40,rows:[[['d',0],'Dear Officer,','#ffe08a'],[['d',2],'Thank you for keeping us safe.'],[['d',4.4],'I promise to follow the rules.'],[['d',7],'Jai Hind!','#9fe8ff']]}
+*u chalk {y:158,gap:58,size:40,rows:[[['d',0],'Dear Officer,','#ffe08a'],[['d',1.1],'Thank you for keeping us safe.'],[['d',2.9],'I promise to follow the rules.'],[['d',4.5],'Jai Hind!','#9fe8ff']]}
 arjun (#d; cam wide; talk): Dear Officer. Thank you for keeping us safe. I promise to follow the rules. Jai Hind!
 zoya (clap laugh): What a lovely thank-you letter!
 
