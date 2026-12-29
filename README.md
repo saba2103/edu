@@ -12,7 +12,8 @@ All wording, questions, drawings and films here are original. No textbook pages 
 | `app/` | The app. Plain HTML, CSS and JavaScript modules, with no build step |
 | `app/data/` | Questions (`english.js`, `evs.js`, `maths.js`) and picture cards (`learn.js`, generated) |
 | `app/js/` | `main` (screens), `player` and `widgets` (quizzes), `sims` (simulations), `course` (chapters, plan, mocks), `store` (progress), `art` and `draw` (artwork) |
-| `video/` | Scripts, animation engine and renderer for the 30 chapter films |
+| `movie/` | The movie studio: characters, animals, places, props and the 30 story scripts |
+| `video/` | The first, slide style films (kept for reference) |
 | `tools/` | Checks and generators |
 
 ## Run it
@@ -37,13 +38,22 @@ Each question is a small array. The first letter is the kind:
 Then run `node tools/check-questions.mjs`. It checks sums, options, pictures and drawings.
 If you used a new sprite name, run `node tools/build-icons.mjs <fluent-emoji-flat icons.json>`.
 
-## Make the films
+## Make the movies
 
-1. Edit `video/scripts-*.mjs`, then run `node tools/check-scripts.mjs`.
-2. `node tools/lines.mjs lines.json` and `python3 video/voice.py lines.json wav kokoro.onnx voices.bin`
-3. `node video/render.mjs <npm dir> wav app/videos ma-11`
+Every chapter is an acted story in `movie/films/<id>.mjs`, written like a screenplay:
 
-Needs ffmpeg, `@resvg/resvg-js`, the Kokoro voice model and the Baloo 2 font files.
+```
+== city play iris fit=1000,1600          a place, light, music and scene change
++ meena 1000,634 > idle happy            who is on stage, where, facing, doing what
+meena (laugh; cheer): I found it!        who speaks, how, and the words
+? Question | wrong | *right | wrong | why
+```
+
+1. `cd movie && node check.mjs en-1` checks a script.
+2. `node still.mjs en-1 sheet.png all 6` draws a sheet of pictures from every scene.
+3. `./make.sh en-1` records the voices, draws the film and adds music and effects.
+
+Needs ffmpeg, `@napi-rs/canvas`, the Fluent Emoji icon set, the Kokoro voice model and the Baloo 2 font files. See the paths at the top of each file.
 
 ## Credits
 
