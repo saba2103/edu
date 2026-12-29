@@ -63,8 +63,8 @@ gullu (cam 1280,430,1.12; jas: >1150 run +4; shabana: >1700,640 cycle +5): Move 
 gullu (#go; nidhi: throw, @.8 hold=, @1.6 cheer laugh; sfx whoosh@.75,crash@1.14; cam 1290,450,1.3): In lagori, we knock down seven stones with a ball. In gilli danda, we hit a small stick with a long one.
 
 == study night night iris cam=1840,440,1.35 still
-+ asha 1880,560 < lie sleepy noshadow=1
-*o drawing {f:(c,e,L)=>{L.rr(c,1840,488,282,74,14,'#7a4fc9',3); L.rr(c,1846,494,270,18,9,'#a888e6');}}
++ asha 1980,505 > idle sleepy noshadow=1 rot=-1.5
+*o drawing {f:(c,e,L)=>{L.rr(c,1846,446,284,122,24,'#7a4fc9',3); L.rr(c,1854,452,268,18,9,'#a888e6');}}
 *o pic {n:'zzz',x:1800,y:380,s:80,bob:10}
 gullu (card good sleep | takes away our tiredness | sleeping-face): Sleep well too. Without good sleep, we feel tired and irritable.
 
