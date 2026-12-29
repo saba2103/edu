@@ -25,8 +25,8 @@ asha (#w; happy; cam 1280,430,1.12): Look! Two quarters together are the same as
 + arjun 800 > idle happy
 + zoya 1800 < idle happy
 *s share {x:360,y:225,round:1,r:88,t:['p',0],cuts:[[['p',.3],2]],take:[[['p',.8],1]],names:[[['p',.8],'1/2']]}
-*s share {x:640,y:225,round:1,r:88,t:['p',2],cuts:[[['p',2.2],3]],take:[[['p',2.8],1]],names:[[['p',2.8],'1/3']]}
-*s share {x:920,y:225,round:1,r:88,t:['p',4],cuts:[[['p',4.2],6]],take:[[['p',4.8],1]],names:[[['p',4.8],'1/6']]}
+*s share {x:640,y:225,round:1,r:88,t:['p',1.5],cuts:[[['p',1.8],3]],take:[[['p',2.3],1]],names:[[['p',2.3],'1/3']]}
+*s share {x:920,y:225,round:1,r:88,t:['p',3.1],cuts:[[['p',3.4],6]],take:[[['p',4],1]],names:[[['p',4],'1/6']]}
 gullu (#p; cam 1300,430,1.05): One pizza for two friends. The same pizza for three friends. Now for six friends! See how small the slice becomes?
 arjun (shock; cam 1300,430,1.05): More friends, smaller slice! So one sixth is smaller than one half.
 

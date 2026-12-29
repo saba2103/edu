@@ -18,7 +18,7 @@ meena (happy; offer): So nobody throws anything on the road!
 == naga play iris cam=1280,420,1.05 still
 + geeta 1660 < idle happy name=Guide
 + arjun 900 > idle happy
-*s sum {x:640,y:245,s:58,a:438,b:476,op:'+',r:914,t:['a',0],steps:[[['a',2.8],1,[[1,'1']]],[['b',2.4],2,[[2,'1']]],[['b',5.2],3]]}
+*s sum {x:640,y:245,s:58,a:438,b:476,op:'+',r:914,t:['a',0],steps:[[['b',2.1],1,[[1,'1']]],[['b',5.2],2,[[2,'1']]],[['b',7.4],3]]}
 geeta (#a; happy; explain; cam 1280,420,1.05; gap .3): Four hundred and thirty eight visitors came on Saturday, and four hundred and seventy six on Sunday.
 arjun (#b; think; cam 1280,420,1.05): Eight and six is fourteen. Write four, carry one. Three, seven and one is eleven. Write one, carry one. Four, four and one is nine!
 arjun (laugh; cam 1280,420,1.05): Nine hundred and fourteen visitors!
@@ -26,7 +26,7 @@ arjun (laugh; cam 1280,420,1.05): Nine hundred and fourteen visitors!
 == forest wonder iris cam=1280,420,1.05 still
 + meena 900 > idle happy
 + geeta 1660 < idle happy name=Guide
-*s sum {x:640,y:245,s:58,a:310,b:179,op:'-',r:131,t:['c',0],steps:[[['d',2.6],1,[[0,'10'],[1,'0']]],[['d',6],2,[[0,'10'],[1,'10'],[2,'2']]],[['d',8],3,[[0,'10'],[1,'10'],[2,'2']]]]}
+*s sum {x:640,y:245,s:58,a:310,b:179,op:'-',r:131,t:['c',0],steps:[[['d',3.4],1,[[0,'10'],[1,'0']]],[['d',5.6],2,[[0,'10'],[1,'10'],[2,'2']]],[['d',6.7],3,[[0,'10'],[1,'10'],[2,'2']]]]}
 geeta (#c; happy; cam 1280,420,1.05): We must plant three hundred and ten trees. We have planted one hundred and seventy nine. How many are left?
 meena (#d; think; cam 1280,420,1.05): Nine from zero? I cannot. So I borrow a ten. Ten minus nine is one. Then I borrow a hundred. Ten minus seven is three. Two minus one is one!
 meena (laugh; cam 1280,420,1.05): One hundred and thirty one trees to go. Let us plant!
@@ -37,7 +37,7 @@ meena (laugh; cam 1280,420,1.05): One hundred and thirty one trees to go. Let us
 + meena 1040 > idle happy
 + seller 1600 < idle happy
 * table 700 {x:1310,y:700,w:260,h:100,cloth:'#12a5a0',n:['honey-pot','basket','honey-pot'],z:70}
-*s numline {t:['n',0],a:110,b:150,step:10,x:470,y:170,w:640,up:120,jumps:[['',113,7,1,['n',.8],'#ff6b4a'],['',120,30,1,['n',2.2],'#2f7de1']],to:['v',.1],marks:[[113,['n',.3],'#7a4fc9']]}
+*s numline {t:['n',0],a:110,b:150,step:10,x:470,y:170,w:640,up:120,jumps:[['',113,7,1,['n',1],'#ff6b4a'],['',120,30,1,['n',3],'#2f7de1']],to:['v',.1],marks:[[113,['n',.3],'#7a4fc9']]}
 seller (happy): Honey for one hundred and thirteen rupees, please.
 meena (offer happy; cam wide 1.1): Here is one hundred and fifty. How much do I get back?
 gullu (#n; cam wide 1.1): Count up! Seven more makes one hundred and twenty. Thirty more makes one hundred and fifty. So thirty seven rupees!

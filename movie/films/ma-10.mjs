@@ -21,14 +21,14 @@ zoya (offer; cam 1280,420,1): How many in all? Let us add!
 == forest play iris cam=1280,420,1.05 still
 + officer 1690 < idle happy name=Ranger
 + zoya 880 > idle happy
-*s sum {x:640,y:235,s:56,a:6049,b:3054,op:'+',r:9103,t:0,steps:[[['s',1.8],1,[[1,'1']]],[['s',5],2,[[2,'1']]],[['s',7.4],3],[['s',9],4]]}
+*s sum {x:640,y:235,s:56,a:6049,b:3054,op:'+',r:9103,t:0,steps:[[['s',2],1,[[1,'1']]],[['s',4.9],2,[[2,'1']]],[['s',5.9],3],[['s',7.2],4]]}
 zoya (#s; think; cam 1280,420,1.05): Nine and four is thirteen. Write three, carry one. Four, five and one is ten. Write zero, carry one. Then one. Then six and three is nine!
 officer (laugh; clap; cam 1280,420,1.05): Nine thousand one hundred and three elephants!
 
 == forest night iris cam=1280,420,1 still
 + tiger 940 > walk calm
 + gullu 1660,680 size=.95
-*s bars {t:['t',0],x:640,y:170,max:785,rows:[[['t',1.8],'Madhya Pradesh',785,'#ff9d3e','tiger-face'],[['t',3.4],'Uttarakhand',560,'#ffb02e','tiger-face'],[['t',4.8],'Maharashtra',444,'#ffc928','tiger-face']]}
+*s bars {t:['t',0],x:640,y:170,max:785,rows:[[['t',1.2],'Madhya Pradesh',785,'#ff9d3e','tiger-face'],[['t',4.2],'Uttarakhand',560,'#ffb02e','tiger-face'],[['t',5.3],'Maharashtra',444,'#ffc928','tiger-face']]}
 gullu (#t; cam 1280,420,1; tiger: walk >1330 +7; sfx roar@.3*.4): Now, tigers! Madhya Pradesh has the most, seven hundred and eighty five. Then Uttarakhand, and then Maharashtra.
 
 ? Add all the tigers. 785 + 560 + 444 is | 1,679 | *1,789 | 1,889 | One thousand seven hundred and eighty nine tigers! Add the ones, then the tens, then the hundreds.
@@ -36,7 +36,7 @@ gullu (#t; cam 1280,420,1; tiger: walk >1330 +7; sfx roar@.3*.4): Now, tigers! M
 == hillock tense iris cam=1280,420,1.05 still
 + officer 1690 < idle happy name=Ranger
 + zoya 880 > idle happy
-*s sum {x:640,y:235,s:56,a:5719,b:3965,op:'-',r:1754,t:['m',0],steps:[[['n',1],1],[['n',3.4],2,[[1,'11'],[2,'6']]],[['n',6],3,[[1,'11'],[2,'16'],[3,'4']]],[['n',7.6],4,[[1,'11'],[2,'16'],[3,'4']]]]}
+*s sum {x:640,y:235,s:56,a:5719,b:3965,op:'-',r:1754,t:['m',0],steps:[[['n',2.2],1],[['n',5.2],2,[[1,'11'],[2,'6']]],[['n',7.3],3,[[1,'11'],[2,'16'],[3,'4']]],[['n',8.6],4,[[1,'11'],[2,'16'],[3,'4']]]]}
 officer (#m; calm; cam 1280,420,1.05): Assam has five thousand seven hundred and nineteen elephants. That is three thousand nine hundred and sixty five more than Meghalaya.
 zoya (#n; think; cam 1280,420,1.05): So I subtract! Nine minus five is four. One minus six? Borrow, and eleven minus six is five. Sixteen minus nine is seven. Four minus three is one.
 zoya (laugh; cam 1280,420,1.05): Meghalaya has one thousand seven hundred and fifty four!

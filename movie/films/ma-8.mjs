@@ -22,8 +22,8 @@ lila (clap laugh; cam wide): Both sides are equal!
 + lila 1000 > idle happy
 + chacha 1640 < idle happy
 * table 660 {x:1310,y:690,w:480,h:110}
-*o balance {x:1310,y:584,load:[[0,'l',1000,'1 kg'],[['k',.8],'r',500,'500 g'],[['k',2.4],'r',250,'250 g'],[['k',3.6],'r',250,'250 g']],max:900}
-gullu (#k; cam wide; sfx clack@.8,clack@2.4,clack@3.6): One kilogram is one thousand grams. Five hundred, and two hundred and fifty, and two hundred and fifty more. Balanced!
+*o balance {x:1310,y:584,load:[[0,'l',1000,'1 kg'],[['k',2.4],'r',500,'500 g'],[['k',3.4],'r',250,'250 g'],[['k',4.7],'r',250,'250 g']],max:900}
+gullu (#k; cam wide; sfx clack@2.4,clack@3.4,clack@4.7): One kilogram is one thousand grams. Five hundred, and two hundred and fifty, and two hundred and fifty more. Balanced!
 lila (happy; cam wide; card 2 kg 500 g = 2,500 g | 2,000 g + 500 g): So two kilograms and five hundred grams is two thousand five hundred grams!
 
 ? You need 3 kg of rice in packets of 500 g. How many packets? | 3 | 5 | *6 | Six packets! Two packets make one kilogram, so three kilograms need three times two.
@@ -32,8 +32,8 @@ lila (happy; cam wide; card 2 kg 500 g = 2,500 g | 2,000 g + 500 g): So two kilo
 + mother 960 > idle happy
 + lila 1600 < idle happy
 * table 660 {x:1290,y:690,w:400,h:110}
-*o jug {x:1300,y:584,each:250,pours:[['j',1.6],['j',2.8],['j',4],['j',5.2]]}
-mother (#j; happy; explain; cam wide; card 1 litre = 1,000 ml | 4 cups of 250 ml | glass-of-milk; sfx splash@1.8*.4,splash@3*.4,splash@4.2*.4,splash@5.4*.4; gap 1): Let us make juice! Each cup holds two hundred and fifty millilitres. One, two, three, four cups. Now the jug has one litre!
+*o jug {x:1300,y:584,each:250,pours:[['j',3.2],['j',4],['j',4.8],['j',5.6]]}
+mother (#j; happy; explain; cam wide; card 1 litre = 1,000 ml | 4 cups of 250 ml | glass-of-milk; sfx splash@3.4*.4,splash@4.2*.4,splash@5*.4,splash@5.8*.4; gap 1): Let us make juice! Each cup holds two hundred and fifty millilitres. One, two, three, four cups. Now the jug has one litre!
 lila (laugh; cam wide): Four cups fill one litre!
 
 == kitchen play iris fit=1000,1650

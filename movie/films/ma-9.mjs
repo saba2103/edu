@@ -13,8 +13,8 @@ kangaroo (laugh; proud; cam wide): And I jump eight! Shall we race?
 
 == garden chase iris cam=1280,420,1 still
 + frog 900,640 > jump happy
-*s numline {a:0,b:24,step:3,x:640,y:250,w:1060,jumps:[['frog',0,3,8,['m',.6],'#4fb84a']],each:.75}
-gullu (#m; cam 1280,420,1; frog: jump >1640,640 +6.6; gap .8): Three, six, nine, twelve, fifteen, eighteen, twenty one, twenty four! These are the multiples of three.
+*s numline {a:0,b:24,step:3,x:640,y:250,w:1060,jumps:[['frog',0,3,8,['m',.1],'#4fb84a']],each:.46}
+gullu (#m; cam 1280,420,1; frog: jump >1640,640 +3.7; gap .8): Three, six, nine, twelve, fifteen, eighteen, twenty one, twenty four! These are the multiples of three.
 
 == garden tense iris cam=1280,420,1 still
 + rabbit 980,640 > cheer happy
@@ -42,14 +42,14 @@ teacher (#t; cam wide): Is twelve times three hard? Break it up! Ten times three
 == hall march iris fit=950,1650
 + jas 1000 > dance happy
 + zoya 1500 < dance happy
-*s board {t:['b',0],x:640,y:150,w:620,size:44,head:'Double magic',col:'#7a4fc9',rows:[[['b',.6],'double 32  =  64','#e0356b'],[['b',2.6],'double 45  =  90','#2f7de1']]}
+*s board {t:['b',0],x:640,y:150,w:620,size:44,head:'Double magic',col:'#7a4fc9',rows:[[['b',2.3],'double 32  =  64','#e0356b'],[['b',4.1],'double 45  =  90','#2f7de1']]}
 gullu (#b; cam wide 1.05): Double means two times. Double thirty two is sixty four. Double forty five is ninety. A double is always even!
 
 == garden play iris fit=950,1650
 + nidhi 1000 > idle happy
 + gardener 1650 < idle happy
 * rows 700 {n:'hibiscus',x:1310,y:520,c:4,r:1,gx:92,gy:80,s:86}
-*s board {t:['h',0],x:640,y:140,w:620,size:40,rows:[[['h',.6],'50 ÷ 5 = 10 flowers','#e0356b'],[['h',3],'30 ÷ 5 = 6 flowers','#2f7de1'],[['h',5.2],'80 ÷ 5 = 16 flowers','#12a5a0']]}
+*s board {t:['h',0],x:640,y:140,w:620,size:40,rows:[[['h',1.3],'50 ÷ 5 = 10 flowers','#e0356b'],[['h',3.2],'30 ÷ 5 = 6 flowers','#2f7de1'],[['h',4.2],'80 ÷ 5 = 16 flowers','#12a5a0']]}
 gardener (happy; offer; cam wide 1.05): Every hibiscus has five petals. I counted eighty petals. How many flowers do I have?
 nidhi (#h; think; cam wide 1.05): Fifty petals make ten flowers. Thirty petals make six more flowers. So, sixteen flowers!
 

@@ -23,15 +23,15 @@ gullu (#t; cam 1290,370,1.1): Ten ones make one ten. Ten tens make one hundred. 
 == kitchen play iris fit=950,1650
 + ant 1040,610 > idle happy z=2.2
 + bee 1560,570 < idle laugh
-*s place {n:2345,x:640,y:200,at:[['p',.2],['p',1.8],['p',3.4],['p',4.6]],t:['p',0]}
+*s place {n:2345,x:640,y:200,at:[['p',.2],['p',.8],['p',1.5],['p',2.1]],t:['p',0]}
 bee (offer): How many grains of rice did you bring?
-ant (#p; happy; cam 1290,390,1.1; sfx pop@.2,pop@1.8,pop@3.4,pop@4.6): Two thousands, three hundreds, four tens and five ones!
+ant (#p; happy; cam 1290,390,1.1; sfx pop@.2,pop@.8,pop@1.5,pop@2.1): Two thousands, three hundreds, four tens and five ones!
 bee (laugh; cam 1290,390,1.1): Two thousand three hundred and forty five!
 
 == kitchen tense iris fit=950,1650
 + ant 1040,610 > idle worry z=2.2
 + ant2 1560,610 < idle worry ${Q} z=2
-*s place {n:7024,x:640,y:200,at:[['q',.2],['z0',2.2],['q',1.6],['q',2.6]],t:['q',0]}
+*s place {n:7024,x:640,y:200,at:[['q',1],['z0',2],['q',1.9],['q',2.5]],t:['q',0]}
 ant2x (#q; cam 1290,390,1.1): I counted sugar. Seven thousands, two tens and four ones. Is it seven hundred and twenty four?
 gullu (#z0; cam 1290,390,1.1): No, no! There are no hundreds, so we put a zero there. It is seven thousand and twenty four!
 

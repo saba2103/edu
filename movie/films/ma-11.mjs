@@ -20,8 +20,8 @@ gullu (#s; cam 1280,420,1.02): A leaf, a sunflower and a ladybird all fold into 
 + jas 735 > idle happy
 + lila 1815 < idle happy
 *s sym {shape:'kite',x:310,y:190,s:92,t:['k',0],lines:[['k',.8]],name:'1 line',col:'#ff8fb1'}
-*s sym {shape:'rectangle',x:620,y:190,s:98,t:['k',2.4],lines:[['k',3],['k',3.4]],name:'2 lines',col:'#8fd4f7'}
-*s sym {shape:'square',x:970,y:190,s:98,t:['k',4.4],lines:[['k',5],['k',5.3],['k',5.6],['k',5.9]],name:'4 lines',col:'#ffc928'}
+*s sym {shape:'rectangle',x:620,y:190,s:98,t:['k',1.8],lines:[['k',2.4],['k',2.7]],name:'2 lines',col:'#8fd4f7'}
+*s sym {shape:'square',x:970,y:190,s:98,t:['k',3.1],lines:[['k',3.7],['k',4],['k',4.3],['k',4.6]],name:'4 lines',col:'#ffc928'}
 gullu (#k; cam 1280,420,1): A kite has one line of symmetry. A rectangle has two. And a square has four! It folds straight, sideways and corner to corner.
 jas (happy; cam 1280,420,1): Four lines! The square is the champion!
 
@@ -45,7 +45,7 @@ gullu (#w; cam 1280,420,1.05): Put a mirror below the number eighteen eighty one
 == home play iris cam=1280,420,1.02 still
 + mason 735 > idle happy
 + jas 1815 < idle happy
-*s drawing {f:(c,e,L)=>{const box=(x,t,name,ok,draw)=>{const u=e.u-e.at(['x',t]); if(u<0)return; const k=L.back(u/.35); c.save(); c.translate(x,220); c.scale(k,k); L.rr(c,-140,-130,280,260,24,'#fffaf0',3); c.save(); c.beginPath(); c.rect(-120,-110,240,172); c.clip(); draw(); c.restore(); e.label(c,name,0,96,32,ok?'#2fa84f':'#e0243a',{line:0}); c.restore();}; const C=['#ff8a3e','#ffc928','#12a5a0']; box(330,.4,'squares fit',1,()=>{for(let i=0;i<4;i++)for(let j=0;j<3;j++) L.rr(c,-120+i*60,-110+j*58,58,56,2,C[(i+j)%3],3);}); box(640,1.8,'hexagons fit',1,()=>{const r=36,h=r*1.732; for(let i=-2;i<4;i++)for(let j=-2;j<4;j++){const X=i*r*1.5-40,Y=j*h+(i&1?h/2:0)-60,p=[]; for(let q=0;q<6;q++)p.push(X+r*Math.cos(q*1.0472),Y+r*L.S(q*1.0472)); L.poly(c,p,C[(((i+j*2+(i>>1)*0)%3)+3)%3],3);}}); box(950,3.4,'circles leave gaps',0,()=>{L.rr(c,-120,-110,240,172,0,'#e0243a'); for(let i=0;i<4;i++)for(let j=0;j<3;j++) L.circle(c,-90+i*60,-81+j*58,29,C[(i+j)%3],3);});}}
+*s drawing {f:(c,e,L)=>{const box=(x,t,name,ok,draw)=>{const u=e.u-e.at(['x',t]); if(u<0)return; const k=L.back(u/.35); c.save(); c.translate(x,220); c.scale(k,k); L.rr(c,-140,-130,280,260,24,'#fffaf0',3); c.save(); c.beginPath(); c.rect(-120,-110,240,172); c.clip(); draw(); c.restore(); e.label(c,name,0,96,32,ok?'#2fa84f':'#e0243a',{line:0}); c.restore();}; const C=['#ff8a3e','#ffc928','#12a5a0']; box(330,3.2,'squares fit',1,()=>{for(let i=0;i<4;i++)for(let j=0;j<3;j++) L.rr(c,-120+i*60,-110+j*58,58,56,2,C[(i+j)%3],3);}); box(640,4.3,'hexagons fit',1,()=>{const r=36,h=r*1.732; for(let i=-2;i<4;i++)for(let j=-2;j<4;j++){const X=i*r*1.5-40,Y=j*h+(i&1?h/2:0)-60,p=[]; for(let q=0;q<6;q++)p.push(X+r*Math.cos(q*1.0472),Y+r*L.S(q*1.0472)); L.poly(c,p,C[(((i+j*2+(i>>1)*0)%3)+3)%3],3);}}); box(950,6.2,'circles leave gaps',0,()=>{L.rr(c,-120,-110,240,172,0,'#e0243a'); for(let i=0;i<4;i++)for(let j=0;j<3;j++) L.circle(c,-90+i*60,-81+j*58,29,C[(i+j)%3],3);});}}
 mason (#x; happy; explain; cam 1280,420,1.02): To cover a floor, tiles must fit with no gaps. Squares fit. Hexagons fit. Triangles fit too. But circles leave gaps!
 
 == garden golden win iris party=z fit=950,1650

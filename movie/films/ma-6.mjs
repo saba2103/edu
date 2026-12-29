@@ -43,7 +43,7 @@ asha (#n; happy; cam wide 1; card 120 cm = 1 m 20 cm | 100 cm + 20 cm): This rib
 
 == garden chase iris cam=1280,420,1.05 still
 + rabbit 1000,560 > run happy
-*o drawing {f:(c,e,L)=>{const X=990,Y=330,W=580,H=250; c.setLineDash([18,10]); L.rr(c,X,Y,W,H,6,'rgba(255,232,160,.55)',7); c.setLineDash([]); const s=[['6 m',1280,302,.3],['4 m',1622,455,1.6],['6 m',1280,616,2.6],['4 m',934,455,3.8]]; for(const [t,x,y,at] of s) if(e.u>e.at(['r',at])) e.label(c,t,x,y,46,'#e0243a',{stroke:'#fff'}); }}
+*o drawing {f:(c,e,L)=>{const X=990,Y=330,W=580,H=250; c.setLineDash([18,10]); L.rr(c,X,Y,W,H,6,'rgba(255,232,160,.55)',7); c.setLineDash([]); const s=[['6 m',1280,302,1.7],['4 m',1622,455,2.2],['6 m',1280,616,2.6],['4 m',934,455,3]]; for(const [t,x,y,at] of s) if(e.u>e.at(['r',at])) e.label(c,t,x,y,46,'#e0243a',{stroke:'#fff'}); }}
 gullu (#r; cam 1280,420,1.05; rabbit: run >1540,560 +1.6): Rabbit runs around the garden. Six and four and six and four. That is twenty metres!
 gullu (cam 1280,420,1.05; rabbit: run >1010,430 +1.8; card perimeter | the total length of the boundary): The length all around is the perimeter.
 

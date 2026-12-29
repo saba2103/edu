@@ -51,7 +51,7 @@ cube (#n; happy; explain; cam wide; gap 1.2; card net | the flat shape that fold
 + teacher 880 > point
 + arjun 1430 <
 + meena 1570 <
-*u drawing {f:(c,e,L)=>{[[45,'acute','#ffe08a',1080,.2],[90,'right angle','#9fe8ff',1290,2.6],[130,'obtuse','#ffb3cd',1500,5]].forEach(([d,s,col,x,t])=>{const u=e.u-e.at(['a',t]); if(u<0)return; const k=L.clamp(u/.6),r=d*Math.PI/180*k,y=300; L.line(c,[x,y,x+76,y],col,8); L.line(c,[x,y,x+84*Math.cos(r),y-84*L.S(r)],col,8); if(d===90) L.line(c,[x+20,y,x+20,y-20,x,y-20],col,4); else {c.beginPath(); c.arc(x,y,26,-r,0); c.strokeStyle=col; c.lineWidth=4; c.stroke();} e.label(c,s,x+20,y+40,28,col,{line:0});});}}
+*u drawing {f:(c,e,L)=>{[[45,'acute','#ffe08a',1080,2.4],[90,'right angle','#9fe8ff',1290,4.6],[130,'obtuse','#ffb3cd',1500,6.7]].forEach(([d,s,col,x,t])=>{const u=e.u-e.at(['a',t]); if(u<0)return; const k=L.clamp(u/.6),r=d*Math.PI/180*k,y=300; L.line(c,[x,y,x+76,y],col,8); L.line(c,[x,y,x+84*Math.cos(r),y-84*L.S(r)],col,8); if(d===90) L.line(c,[x+20,y,x+20,y-20,x,y-20],col,4); else {c.beginPath(); c.arc(x,y,26,-r,0); c.strokeStyle=col; c.lineWidth=4; c.stroke();} e.label(c,s,x+20,y+40,28,col,{line:0});});}}
 teacher (#a; cam wide): When two lines meet, they make an angle. A small, sharp one is acute. A perfect corner is a right angle. A wide one is obtuse.
 
 == classroom iris play fit=1050,1550
